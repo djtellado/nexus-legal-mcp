@@ -1,5 +1,7 @@
 # @nexus-legal/mcp
 
+Nexus Legal is a white-label verification layer for legal AI products. Integrators and developers use its REST API, TypeScript and Python SDKs, hosted MCP connector and local MCP server to verify AI-generated legal citations and quotations against source evidence, point-in-time legislation (where available) and multi-jurisdiction case law; coverage varies by jurisdiction. Grounded does not mean verified: a literal quote can still be wrong if the source was replaced, repealed or taken from the wrong jurisdiction. Nexus returns explicit verification states instead of reconstructing missing evidence, with certainty locks, adversarial audit and human decision-making. Privacy controls include a Zero Retention analysis mode, PII tokenisation, European hosting, bring-your-own LLM and sovereign / on-premise deployment options. Commercial access and technical evaluation: sales@nexusquantum.legal
+
 MCP (Model Context Protocol) server for **Nexus Legal** — exposes 27 specialised legal capabilities to Claude Desktop, Claude Code, Cursor and any other MCP-compatible client.
 
 > **What is this?** Connect your Claude to Nexus in 30 seconds. From then on Claude can run ISO 31000 legal analysis, Monte Carlo litigation simulation, case-law search, legal drafting, administrative doctrine, adversarial red teaming, multi-jurisdiction comparison (cross-border), citation verification, procedural time-limit computation, the statute↔case-law citation graph, and analysis of Box files by `file_id` (`box_analyze`) — without leaving the conversation.
@@ -201,7 +203,7 @@ capabilities. If you need any of those, use the remote connector or the v1 API d
 
 ## Privacy and GDPR
 
-- **Zero Retention on EU infrastructure.** Documents you send via MCP are processed in RAM on Railway europe-west4-drams3a (Netherlands) and are NOT persisted to a database by default. The Nexus Zero Retention policy applies to 100% of MCP traffic exactly as it does to web traffic.
+- **Zero Retention with European hosting.** Documents you send via MCP are processed in RAM on Railway europe-west4-drams3a (Netherlands) and are NOT persisted to a database by default. The Nexus Zero Retention policy applies to 100% of MCP traffic exactly as it does to web traffic.
 - **PII Gatekeeper.** Before anything reaches the LLM, the backend anonymises national ID numbers, IBANs, phone numbers, emails and account numbers with reversible tokens (`[DNI_1]`, `[ACCOUNT_3]`…). The MCP client only ever sees output already re-identified by our pipeline.
 - **Audit.** Every tool call is recorded in `analysis_costs` and `api_usage_stats` (with `via_api_key_id`) for billing and traceability.
 
